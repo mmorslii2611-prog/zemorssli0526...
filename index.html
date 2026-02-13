@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ikram - My Eternal Love</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+color:white;
+text-align:center;
+background: linear-gradient(-45deg,#ff4e8a,#6a5acd,#ff9a9e,#fad0c4);
+background-size:400% 400%;
+animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Glass effect */
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:25px;
+margin:25px auto;
+width:85%;
+max-width:420px;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+transition:0.6s;
+cursor:pointer;
+}
+
+/* Pages */
+.page{display:none;padding:40px;}
+.active{display:block;animation:fade 1s;}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+
+/* Buttons */
+button{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:0.4s;
+}
+.yes{background:#00ffae;color:black;}
+.no{background:#ff004c;color:white;position:absolute;}
+
+/* 3D Gift */
+.flip-card{
+background:transparent;
+width:100%;
+height:350px;
+perspective:1000px;
+margin-top:20px;
+}
+.flip-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform 0.8s;
+transform-style:preserve-3d;
+}
+.flip-card.flipped .flip-inner{
+transform:rotateY(180deg);
+}
+.flip-front,.flip-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:20px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:15px;
+}
+.flip-front{
+background:rgba(255,255,255,0.2);
+}
+.flip-back{
+background:rgba(0,0,0,0.4);
+transform:rotateY(180deg);
+}
+img{
+width:200px;
+border-radius:20px;
+margin-top:10px;
+}
+
+/* Floating flowers */
+.flower{
+position:fixed;
+top:-30px;
+font-size:18px;
+animation:fall 8s linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* Fireworks */
+.firework{
+position:fixed;
+font-size:25px;
+animation:boom 1s ease-out forwards;
+}
+@keyframes boom{
+0%{transform:scale(0);opacity:1;}
+100%{transform:scale(2);opacity:0;}
+}
+
+/* Secret message */
+.secret{
+margin-top:20px;
+font-style:italic;
+opacity:0;
+transition:2s;
+font-size:16px;
+line-height:1.5;
+}
+.showSecret{opacity:1;}
+
+/* Proposal button */
+#proposalBtn{
+padding:20px 40px;
+font-size:20px;
+border-radius:50px;
+background:gold;
+color:black;
+margin-top:25px;
+display:none;
+box-shadow:0 0 20px rgba(255,215,0,0.7);
+cursor:pointer;
+transition:0.5s;
+}
+#proposalBtn:hover{transform:scale(1.1);}
+
+/* Love counter */
+.counter{
+margin-top:15px;
+font-size:14px;
+opacity:0.8;
+}
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic">
+<source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page active">
+<h1>Welcome Ikram 💖</h1>
+<p>Please enter the secret password to see your gifts:</p>
+<input type="password" id="passInput" placeholder="Type Ikram" style="padding:10px;font-size:16px;border-radius:10px;border:none;">
+<button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage" class="page">
+
+<h1>Ikram, My Eternal Love 💍</h1>
+<div class="counter" id="loveCounter"></div>
+
+<!-- Gifts -->
+<div class="card flip-card" onclick="flip(this)">
+<div class="flip-inner">
+<div class="flip-front"><h3>Gift One 💙❤️</h3><p>Tap to open</p></div>
+<div class="flip-back"><img src="your-image1.jpg"><p>Ikram, you are my calm and my passion. The love written for me by destiny.</p></div>
+</div>
+</div>
+
+<div class="card flip-card" onclick="flip(this)">
+<div class="flip-inner">
+<div class="flip-front"><h3>Gift Two 🌹</h3><p>Tap to open</p></div>
+<div class="flip-back"><img src="your-image2.jpg"><p>My future wife, I see forever in your eyes. A home, laughter, and endless love.</p></div>
+</div>
+</div>
+<div class="card flip-card" onclick="flip(this)">
+<div class="flip-inner">
+<div class="flip-front"><h3>Gift Three 💞</h3><p>Tap to open</p></div>
+<div class="flip-back"><img src="your-image3.jpg"><p>Our story is rare and eternal. Every Valentine with you is a blessing.</p></div>
+</div>
+</div>
+
+<p class="secret" id="secretMsg">Ikram… every year, every Valentine, I want us happy, stronger, and deeply in love forever. ❤️</p>
+
+<button id="proposalBtn">💍 Marry Me Ikram? 💍</button>
+
+</div>
+
+<script>
+/* Login */
+function checkPassword(){
+let val=document.getElementById("passInput").value;
+if(val.toLowerCase()=="ikram"){
+document.getElementById("loginPage").classList.remove("active");
+document.getElementById("mainPage").classList.add("active");
+document.getElementById("bgMusic").play();
+launchFireworks();
+setTimeout(()=>{document.getElementById("secretMsg").classList.add("showSecret");},4000);
+setTimeout(()=>{document.getElementById("proposalBtn").style.display="inline-block";},7000);
+createFlowers();
+updateCounter();
+}else{
+alert("Try again 😉");
+}
+}
+
+/* Flip gift */
+function flip(card){card.classList.toggle("flipped");}
+
+/* Love counter */
+const startDate=new Date("2023-01-01");
+function updateCounter(){
+let now=new Date();
+let diff=now-startDate;
+let days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("loveCounter").innerText="In love for "+days+" days ❤️";
+}
+
+/* Floating flowers */
+function createFlowers(){
+for(let i=0;i<50;i++){
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML=["🌹","🌷","🌸","💐"][Math.floor(Math.random()*4)];
+f.style.left=Math.random()*100+"vw";
+f.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),8000+Math.random()*4000);
+}
+setInterval(createFlowers,3000);
+}
+
+/* Fireworks */
+function launchFireworks(){
+for(let i=0;i<20;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.innerHTML="✨";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*100+"vh";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+}
+
+/* Button No escaping */
+const noBtn=document.createElement("button");
+noBtn.innerText="No";
+noBtn.className="no";
+document.body.appendChild(noBtn);
+noBtn.addEventListener("mouseover",()=>{noBtn.style.left=Math.random()*window.innerWidth+"px";noBtn.style.top=Math.random()*window.innerHeight+"px";});
+
+</script>
+
+</body>
+</html>
